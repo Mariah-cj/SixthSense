@@ -230,7 +230,8 @@ def concat_media(input_paths: list[str], *, output_path: str = "") -> dict[str, 
     dst.parent.mkdir(parents=True, exist_ok=True)
     list_file = out_dir / f".concat_{os.getpid()}_{int(time.time() * 1000)}.txt"
     try:
-        lines = [f"file '{str(p).replace(chr(39), ''''\\''''')}'" for p in srcs]
+        esc_quote = "'\\''"
+        lines = [f"file '{str(p).replace(chr(39), esc_quote)}'" for p in srcs]
         list_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
         ffmpeg = _find_ffbin("ffmpeg")
         subprocess.run(
