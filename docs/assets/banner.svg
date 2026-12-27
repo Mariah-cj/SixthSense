@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="SixthSense — Shared Single-Daemon Windows MCP Desktop Operator">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="50%" stop-color="#0C1324"/>
+      <stop offset="100%" stop-color="#0A101D"/>
+    </linearGradient>
+    <radialGradient id="glow-orange" cx="82%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#FF6B2B" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#FF6B2B" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FF6B2B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-sky" cx="18%" cy="80%" r="46%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-emerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="35%" stop-color="#38BDF8"/>
+      <stop offset="72%" stop-color="#FF6B2B"/>
+      <stop offset="100%" stop-color="#F43F5E"/>
+    </linearGradient>
+    <linearGradient id="emblem-ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#FF6B2B"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-width="0.8" stroke-opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1280" height="640" rx="20" fill="url(#bg)"/>
+  <rect width="1280" height="640" rx="20" fill="url(#grid)"/>
+  <rect width="1280" height="640" rx="20" fill="url(#glow-orange)"/>
+  <rect width="1280" height="640" rx="20" fill="url(#glow-sky)"/>
+  <rect width="1280" height="640" rx="20" fill="url(#glow-emerald)"/>
+
+  <!-- Subtle outer neon frame representing 4-state soft-glow border -->
+  <rect x="14" y="14" width="1252" height="612" rx="16" fill="none" stroke="url(#accent-line)" stroke-width="2" stroke-opacity="0.65"/>
+
+  <!-- Top status pill bar -->
+  <g transform="translate(64, 52)">
+    <rect x="0" y="0" width="376" height="34" rx="17" fill="#111827" fill-opacity="0.88" stroke="#334155" stroke-width="1"/>
+    <circle cx="22" cy="17" r="5" fill="#10B981"/>
+    <circle cx="40" cy="17" r="5" fill="#38BDF8"/>
+    <circle cx="58" cy="17" r="5" fill="#FF6B2B"/>
+    <circle cx="76" cy="17" r="5" fill="#F43F5E"/>
+    <text x="96" y="22" fill="#E2E8F0" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="0.4">WINDOWS 11 · SHARED MCP DAEMON</text>
+  </g>
+
+  <g transform="translate(970, 52)">
+    <rect x="0" y="0" width="246" height="34" rx="17" fill="#111827" fill-opacity="0.88" stroke="#334155" stroke-width="1"/>
+    <text x="123" y="22" text-anchor="middle" fill="#94A3B8" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="13" font-weight="600">v2.5.1 · 19 MCP TOOLS · MIT</text>
+  </g>
+
+  <!-- Left geometric SixthSense emblem -->
+  <g transform="translate(154, 244)">
+    <circle cx="0" cy="0" r="88" fill="#0F172A" fill-opacity="0.92" stroke="url(#emblem-ring)" stroke-width="3"/>
+    <circle cx="0" cy="0" r="70" fill="none" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="6 6" stroke-opacity="0.6"/>
+    <!-- Stylized eye contour -->
+    <path d="M -52 0 Q 0 -42 52 0 Q 0 42 -52 0 Z" fill="#0B1220" stroke="#38BDF8" stroke-width="2.6"/>
+    <!-- Iris + reticle -->
+    <circle cx="0" cy="0" r="22" fill="#10B981" fill-opacity="0.22" stroke="#10B981" stroke-width="2.4"/>
+    <circle cx="0" cy="0" r="9" fill="#FF6B2B"/>
+    <line x1="-32" y1="0" x2="-15" y2="0" stroke="#FF6B2B" stroke-width="2" stroke-linecap="round"/>
+    <line x1="15" y1="0" x2="32" y2="0" stroke="#FF6B2B" stroke-width="2" stroke-linecap="round"/>
+    <line x1="0" y1="-32" x2="0" y2="-15" stroke="#FF6B2B" stroke-width="2" stroke-linecap="round"/>
+    <line x1="0" y1="15" x2="0" y2="32" stroke="#FF6B2B" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Main Title & Tagline -->
+  <g transform="translate(278, 178)">
+    <text x="0" y="54" fill="#F8FAFC" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="74" font-weight="800" letter-spacing="-1.5">SixthSense</text>
+    <rect x="0" y="72" width="380" height="4" rx="2" fill="url(#accent-line)"/>
+    <text x="0" y="114" fill="#CBD5E1" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="25" font-weight="600">Shared Single-Daemon Windows Computer Use MCP</text>
+    <text x="0" y="148" fill="#94A3B8" font-family="'Segoe UI', 'Microsoft YaHei UI', sans-serif" font-size="18" font-weight="400">One Daemon for VS Code, Claude, Cursor, Antigravity &amp; Doubao · Zero Ghost Input</text>
+  </g>
+
+  <!-- 4 Pillar Cards -->
+  <g transform="translate(64, 392)">
+    <!-- Card 1 -->
+    <rect x="0" y="0" width="272" height="142" rx="14" fill="#0F172A" fill-opacity="0.88" stroke="#1E293B" stroke-width="1.5"/>
+    <rect x="0" y="0" width="272" height="4" rx="2" fill="#FF6B2B"/>
+    <text x="20" y="36" fill="#FF8C5A" font-family="'Segoe UI', Inter, sans-serif" font-size="13" font-weight="700" letter-spacing="0.8">M1 · DESKTOP EYE-HAND</text>
+    <text x="20" y="66" fill="#F1F5F9" font-family="'Segoe UI', Inter, sans-serif" font-size="18" font-weight="700">UIA + OCR + VLM</text>
+    <text x="20" y="94" fill="#94A3B8" font-family="'Segoe UI', Inter, sans-serif" font-size="13.5">Local Ollama Qwen3-VL (~0.8s)</text>
+    <text x="20" y="116" fill="#94A3B8" font-family="'Segoe UI', Inter, sans-serif" font-size="13.5">&amp; Cloud VLM + 2-Stage Zoom</text>
+
+    <!-- Card 2 -->
+    <rect x="294" y="0" width="272" height="142" rx="14" fill="#0F172A" fill-opacity="0.88" stroke="#1E293B" stroke-width="1.5"/>
+    <rect x="294" y="0" width="272" height="4" rx="2" fill="#38BDF8"/>
+    <text x="314" y="36" fill="#7DD3FC" font-family="'Segoe UI', Inter, sans-serif" font-size="13" font-weight="700" letter-spacing="0.8">M2 · AV &amp; WHISPER STUDIO</text>
+    <text x="314" y="66" fill="#F1F5F9" font-family="'Segoe UI', Inter, sans-serif" font-size="18" font-weight="700">Audio, Video &amp; NLE</text>
+    <text x="314" y="94" fill="#94A3B8" font-family="'Segoe UI', Inter, sans-serif" font-size="13.5">Local faster-whisper lyric cues</text>
+    <text x="314" y="116" fill="#94A3B8" font-family="'Segoe UI', Inter, sans-serif" font-size="13.5">FFmpeg + DaVinci Resolve</text>
+
+    <!-- Card 3 -->
+    <rect x="588" y="0" width="272" height="142" rx="14" fill="#0F172A" fill-opacity="0.88" stroke="#1E293B" stroke-width="1.5"/>
+    <rect x="588" y="0" width="272" height="4" rx="2" fill="#10B981"/>
+    <text x="608" y="36" fill="#6EE7B7" font-family="'Segoe UI', Inter, sans-serif" font-size="13" font-weight="700" letter-spacing="0.8">M3 · MULTI-HOST MEMORY</text>
+    <text x="608" y="66" fill="#F1F5F9" font-family="'Segoe UI', Inter, sans-serif" font-size="18" font-weight="700">Lease + Lesson Store</text>
+    <text x="608" y="94" fill="#94A3B8" font-family="'Segoe UI', Inter, sans-serif" font-size="13.5">Exclusive control lease &amp; Esc</text>
+    <text x="608" y="116" fill="#94A3B8" font-family="'Segoe UI', Inter, sans-serif" font-size="13.5">Cross-host SQLite WAL skills</text>
+
+    <!-- Card 4 -->
+    <rect x="882" y="0" width="272" height="142" rx="14" fill="#0F172A" fill-opacity="0.88" stroke="#1E293B" stroke-width="1.5"/>
+    <rect x="882" y="0" width="272" height="4" rx="2" fill="#F43F5E"/>
+    <text x="902" y="36" fill="#FDA4AF" font-family="'Segoe UI', Inter, sans-serif" font-size="13" font-weight="700" letter-spacing="0.8">M4 · WIN11 SECURITY OPS</text>
+    <text x="902" y="66" fill="#F1F5F9" font-family="'Segoe UI', Inter, sans-serif" font-size="18" font-weight="700">Read-Only Baseline</text>
+    <text x="902" y="94" fill="#94A3B8" font-family="'Segoe UI', Inter, sans-serif" font-size="13.5">Win11 25H2/26H2 + CIS v4.0</text>
+    <text x="902" y="116" fill="#94A3B8" font-family="'Segoe UI', Inter, sans-serif" font-size="13.5">20 checks · zero-mutation audit</text>
+  </g>
+
+  <!-- Bottom footer URL -->
+  <text x="64" y="590" fill="#64748B" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="500">github.com/Mariah-cj/SixthSense</text>
+  <text x="1216" y="590" text-anchor="end" fill="#64748B" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="500">Silent-First · 4-State Visible Shell · Secret-Redacted Logs</text>
+</svg>

@@ -1,0 +1,33 @@
+name: Bug Report
+description: Report a bug in SixthSense (desktop automation, VLM grounding, media studio, or security audit)
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the issue clearly, including the MCP tool called and what you expected.
+      placeholder: e.g. sixthsense_act failed to resolve ocr+visual target in Edge...
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: AI Host / MCP Client
+      placeholder: e.g. VS Code Copilot, Claude Desktop, Cursor, Antigravity, Codex
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: e.g. Windows 11 25H2 / Python 3.12 / Ollama qwen3-vl:4b-instruct or Cloud VLM
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce / Sanitized logs
+      description: Please remove any personal paths or API keys before pasting logs.
+      render: text

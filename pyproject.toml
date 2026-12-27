@@ -12,14 +12,24 @@ requires-python = ">=3.11"
 authors = [{ name = "SixthSense Contributors" }]
 keywords = [
   "mcp",
+  "mcp-server",
+  "model-context-protocol",
   "computer-use",
-  "windows",
-  "automation",
+  "gui-agent",
+  "windows-automation",
+  "desktop-automation",
+  "ui-automation",
+  "ocr",
   "vlm",
+  "qwen-vl",
   "ollama",
+  "claude-desktop",
+  "vscode-copilot",
+  "cursor",
   "whisper",
+  "faster-whisper",
   "davinci-resolve",
-  "security-baseline",
+  "windows-security",
 ]
 classifiers = [
   "Development Status :: 4 - Beta",

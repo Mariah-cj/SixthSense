@@ -1,0 +1,29 @@
+name: Feature Request
+description: Suggest a new MCP capability, host connector, VLM backend, or Windows workflow improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Use case / Problem
+      description: What workflow are you trying to automate or improve with SixthSense?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the MCP tool, parameter, or host integration you'd like to see.
+    validations:
+      required: true
+  - type: checkboxes
+    id: area
+    attributes:
+      label: Area
+      options:
+        - label: M1 · Desktop Eye-Hand / Visual Grounding / Shell
+        - label: M2 · AV Media / Whisper / NLE Studio
+        - label: M3 · Multi-Host Lease / Lesson Store
+        - label: M4 · Windows 11 Security Baseline Audit
+        - label: Host Connector / Documentation
