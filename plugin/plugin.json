@@ -1,0 +1,12 @@
+{
+  "name": "sixthsense",
+  "displayName": "SixthSense · Windows 眼耳手一体桌面与安全运维引擎",
+  "version": "2.5.0",
+  "description": "Shared single-daemon Windows MCP desktop operator (19 tools): 4-state visible shell, cross-host control lease, hybrid silent-first UIA/OCR + Local Ollama / Cloud VLM visual grounding, AV studio + faster-whisper, cross-host lesson store, and Win11 security baseline auditor.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "盘点当前运行窗口与共享内核状态（connected_hosts / active_owner）",
+    "用视觉定位点击非标准图标并完成桌面操作批处理",
+    "分析本地音视频高潮节拍或执行 Windows 11 纯只读安全基线体检"
+  ]
+}

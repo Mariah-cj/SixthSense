@@ -1,0 +1,27 @@
+{
+  "sixthsense-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "^(call_mcp_tool|.*sixthsense.*)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .\\hooks\\guard.py",
+            "timeout": 8
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .\\hooks\\guard.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

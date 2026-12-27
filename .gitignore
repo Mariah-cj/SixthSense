@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.log
+.tmp/
+runs/
+.scratch/
+.tools/
+.DS_Store
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+*.sqlite
+
+# Local bridge / probe outputs (do not commit)
+.bridge/

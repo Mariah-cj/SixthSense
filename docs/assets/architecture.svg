@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1020"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="coreGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF6B2B" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.22"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="560" rx="18" fill="url(#bg)"/>
+  <text x="40" y="44" fill="#F8FAFC" font-size="22" font-weight="700">SixthSense v2.5 — Shared Single-Daemon Windows MCP Architecture</text>
+  <text x="40" y="68" fill="#94A3B8" font-size="13">19 Unified MCP Tools · 1 Resident Daemon · Cross-Host Control Lease · 4-State Visible Shell · Local + Cloud VLM</text>
+
+  <!-- Row 1: Any MCP Hosts -->
+  <text x="40" y="106" fill="#38BDF8" font-size="12" font-weight="700" letter-spacing="1.2">1. MULTIPLE AI HOSTS (ZERO DUPLICATE TRAYS OR OVERLAYS)</text>
+  <g transform="translate(40, 118)">
+    <rect x="0" y="0" width="160" height="54" rx="10" fill="#1E293B" stroke="#334155"/>
+    <text x="80" y="24" text-anchor="middle" fill="#F1F5F9" font-size="13" font-weight="600">VS Code Copilot</text>
+    <text x="80" y="42" text-anchor="middle" fill="#94A3B8" font-size="11">stdio thin proxy</text>
+
+    <rect x="176" y="0" width="160" height="54" rx="10" fill="#1E293B" stroke="#334155"/>
+    <text x="256" y="24" text-anchor="middle" fill="#F1F5F9" font-size="13" font-weight="600">Antigravity / Claude</text>
+    <text x="256" y="42" text-anchor="middle" fill="#94A3B8" font-size="11">stdio thin proxy</text>
+
+    <rect x="352" y="0" width="160" height="54" rx="10" fill="#1E293B" stroke="#334155"/>
+    <text x="432" y="24" text-anchor="middle" fill="#F1F5F9" font-size="13" font-weight="600">Cursor / Codex</text>
+    <text x="432" y="42" text-anchor="middle" fill="#94A3B8" font-size="11">stdio thin proxy</text>
+
+    <rect x="528" y="0" width="160" height="54" rx="10" fill="#1E293B" stroke="#334155"/>
+    <text x="608" y="24" text-anchor="middle" fill="#F1F5F9" font-size="13" font-weight="600">Trae / DSH / Cline</text>
+    <text x="608" y="42" text-anchor="middle" fill="#94A3B8" font-size="11">stdio thin proxy</text>
+
+    <rect x="704" y="0" width="160" height="54" rx="10" fill="#1E293B" stroke="#334155"/>
+    <text x="784" y="24" text-anchor="middle" fill="#F1F5F9" font-size="13" font-weight="600">Doubao CLI</text>
+    <text x="784" y="42" text-anchor="middle" fill="#94A3B8" font-size="11">loopback HTTP bridge</text>
+
+    <rect x="880" y="0" width="160" height="54" rx="10" fill="#1E293B" stroke="#334155"/>
+    <text x="960" y="24" text-anchor="middle" fill="#F1F5F9" font-size="13" font-weight="600">MCP Inspector</text>
+    <text x="960" y="42" text-anchor="middle" fill="#94A3B8" font-size="11">19/19 schema verified</text>
+  </g>
+
+  <!-- Connector arrows down -->
+  <g stroke="#38BDF8" stroke-width="1.6" fill="none" marker-end="url(#arrowCyan)">
+    <line x1="120" y1="172" x2="120" y2="214"/>
+    <line x1="296" y1="172" x2="296" y2="214"/>
+    <line x1="472" y1="172" x2="472" y2="214"/>
+    <line x1="648" y1="172" x2="648" y2="214"/>
+    <line x1="824" y1="172" x2="824" y2="214"/>
+    <line x1="1000" y1="172" x2="1000" y2="214"/>
+  </g>
+  <rect x="330" y="182" width="460" height="22" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.6"/>
+  <text x="560" y="197" text-anchor="middle" fill="#7DD3FC" font-size="11" font-weight="600">127.0.0.1 Streamable HTTP · 64-char Bearer Token · X-SixthSense-Host · 60s Heartbeat</text>
+
+  <!-- Row 2: Shared Core Daemon -->
+  <rect x="40" y="218" width="1040" height="122" rx="14" fill="url(#coreGrad)" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="60" y="244" fill="#F8FAFC" font-size="15" font-weight="700">2. SINGLE RESIDENT CORE DAEMON (pythonw.exe --daemon · Zero Console Popup · Named Mutex Election)</text>
+
+  <g transform="translate(60, 258)">
+    <rect x="0" y="0" width="240" height="66" rx="10" fill="#0F172A" stroke="#334155"/>
+    <text x="14" y="23" fill="#FF8A4C" font-size="13" font-weight="700">ControlLeaseManager</text>
+    <text x="14" y="41" fill="#CBD5E1" font-size="11">Exclusive foreground takeover lease</text>
+    <text x="14" y="56" fill="#94A3B8" font-size="11">CONTROL_LEASE_HELD · 90s TTL</text>
+
+    <rect x="256" y="0" width="240" height="66" rx="10" fill="#0F172A" stroke="#334155"/>
+    <text x="270" y="23" fill="#34D399" font-size="13" font-weight="700">4-State Visible Shell</text>
+    <text x="270" y="41" fill="#CBD5E1" font-size="11">1 Win32 Tray · 3-Layer Glow Border</text>
+    <text x="270" y="56" fill="#94A3B8" font-size="11">Host Pill · Click Reticle · Esc Kill</text>
+
+    <rect x="512" y="0" width="240" height="66" rx="10" fill="#0F172A" stroke="#334155"/>
+    <text x="526" y="23" fill="#38BDF8" font-size="13" font-weight="700">Unified Sanitized Log</text>
+    <text x="526" y="41" fill="#CBD5E1" font-size="11">Cross-host 100-entry ring buffer</text>
+    <text x="526" y="56" fill="#94A3B8" font-size="11">Secret/Password Auto-Redaction</text>
+
+    <rect x="768" y="0" width="232" height="66" rx="10" fill="#0F172A" stroke="#334155"/>
+    <text x="782" y="23" fill="#F472B6" font-size="13" font-weight="700">Hard Safety Guardrails</text>
+    <text x="782" y="41" fill="#CBD5E1" font-size="11">Blocks UAC / Password / Secrets</text>
+    <text x="782" y="56" fill="#94A3B8" font-size="11">Never Bypasses UIPI / CAPTCHA</text>
+  </g>
+
+  <!-- Connector arrows down to 4 Pillars -->
+  <g stroke="#64748B" stroke-width="1.6" fill="none" marker-end="url(#arrow)">
+    <line x1="170" y1="340" x2="170" y2="380"/>
+    <line x1="430" y1="340" x2="430" y2="380"/>
+    <line x1="690" y1="340" x2="690" y2="380"/>
+    <line x1="950" y1="340" x2="950" y2="380"/>
+  </g>
+
+  <!-- Row 3: 4 Functional Pillars -->
+  <text x="40" y="372" fill="#94A3B8" font-size="12" font-weight="700" letter-spacing="1.2">3. FOUR VERTICAL PILLARS (19 TYPED MCP TOOLS)</text>
+  <g transform="translate(40, 384)">
+    <rect x="0" y="0" width="250" height="142" rx="12" fill="#131D31" stroke="#FF6B2B" stroke-opacity="0.7"/>
+    <text x="16" y="26" fill="#FF8A4C" font-size="14" font-weight="700">M1 · Desktop Eye-Hand (8)</text>
+    <text x="16" y="48" fill="#E2E8F0" font-size="11.5">• Silent UIA + PrintWindow + Compact OCR</text>
+    <text x="16" y="68" fill="#E2E8F0" font-size="11.5">• Local Ollama Qwen3-VL (~0.8s)</text>
+    <text x="16" y="88" fill="#E2E8F0" font-size="11.5">• Cloud OpenAI-Compat VLM Fallback</text>
+    <text x="16" y="108" fill="#E2E8F0" font-size="11.5">• Two-Stage Crop-Zoom Refinement</text>
+    <text x="16" y="128" fill="#94A3B8" font-size="11">• Hybrid silent-first batch execution</text>
+
+    <rect x="263" y="0" width="250" height="142" rx="12" fill="#131D31" stroke="#38BDF8" stroke-opacity="0.7"/>
+    <text x="279" y="26" fill="#38BDF8" font-size="14" font-weight="700">M2 · AV &amp; Whisper Studio (7)</text>
+    <text x="279" y="48" fill="#E2E8F0" font-size="11.5">• Zero-VRAM Audio Loudness / Beats</text>
+    <text x="279" y="68" fill="#E2E8F0" font-size="11.5">• Scene Cuts, Motion &amp; Color Palettes</text>
+    <text x="279" y="88" fill="#E2E8F0" font-size="11.5">• Local faster-whisper Speech/Lyric Cues</text>
+    <text x="279" y="108" fill="#E2E8F0" font-size="11.5">• Beat-Snapped EditPlan &amp; FFmpeg NLE</text>
+    <text x="279" y="128" fill="#94A3B8" font-size="11">• DaVinci Resolve CursorBridge Client</text>
+
+    <rect x="526" y="0" width="250" height="142" rx="12" fill="#131D31" stroke="#A78BFA" stroke-opacity="0.7"/>
+    <text x="542" y="26" fill="#C4B5FD" font-size="14" font-weight="700">M3 · Lesson Memory (2)</text>
+    <text x="542" y="48" fill="#E2E8F0" font-size="11.5">• Shared ~/.sixthsense/lessons.db</text>
+    <text x="542" y="68" fill="#E2E8F0" font-size="11.5">• SQLite WAL Cross-Host Sync</text>
+    <text x="542" y="88" fill="#E2E8F0" font-size="11.5">• Deduplicated Success / Gotcha Store</text>
+    <text x="542" y="108" fill="#E2E8F0" font-size="11.5">• Weighted Keyword + App Search</text>
+    <text x="542" y="128" fill="#94A3B8" font-size="11">• Learn once in VS Code, reuse anywhere</text>
+
+    <rect x="789" y="0" width="251" height="142" rx="12" fill="#131D31" stroke="#10B981" stroke-opacity="0.7"/>
+    <text x="805" y="26" fill="#34D399" font-size="14" font-weight="700">M4 · Win11 Security Ops (2)</text>
+    <text x="805" y="48" fill="#E2E8F0" font-size="11.5">• Win11 25H2/26H2 + CIS v4.0 L1</text>
+    <text x="805" y="68" fill="#E2E8F0" font-size="11.5">• 6 Domains · 20 Read-Only Checks</text>
+    <text x="805" y="88" fill="#E2E8F0" font-size="11.5">• Honest 5-State (incl. requires_admin)</text>
+    <text x="805" y="108" fill="#E2E8F0" font-size="11.5">• dry_run=True Reversible Rollbacks</text>
+    <text x="805" y="128" fill="#94A3B8" font-size="11">• 100% Local · Secret-Redacted Reports</text>
+  </g>
+</svg>

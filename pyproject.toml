@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sixthsense-mcp"
+version = "2.5.1"
+description = "Shared single-daemon Windows MCP desktop operator (UIA + WinRT OCR + Local/Cloud VLM), AV media & Whisper studio, cross-host lesson store, and Win11 security baseline auditor."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "SixthSense Contributors" }]
+keywords = [
+  "mcp",
+  "computer-use",
+  "windows",
+  "automation",
+  "vlm",
+  "ollama",
+  "whisper",
+  "davinci-resolve",
+  "security-baseline",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Operating System :: Microsoft :: Windows",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Desktop Environment",
+  "Topic :: Multimedia :: Video",
+]
+dependencies = [
+  "mcp>=1.10.0,<2.0.0",
+  "pywin32>=308; sys_platform == 'win32'",
+  "uiautomation>=2.0.20; sys_platform == 'win32'",
+  "comtypes>=1.4.0; sys_platform == 'win32'",
+  "psutil>=6.0.0",
+  "pydantic>=2.10.0",
+  "pydantic-settings>=2.6.0",
+  "httpx>=0.27.0",
+  "anyio>=4.6.0",
+  "uvicorn>=0.32.0",
+  "starlette>=0.40.0",
+  "sse-starlette>=2.1.0",
+  "pillow>=11.0.0",
+  "mss>=9.0.0",
+  "numpy>=2.0.0",
+]
+
+[project.optional-dependencies]
+media = ["faster-whisper>=1.1.0"]
+dev = ["pytest>=8.3.0", "coverage>=7.6.0"]
+all = ["faster-whisper>=1.1.0", "pytest>=8.3.0", "coverage>=7.6.0"]
+
+[project.urls]
+Homepage = "https://github.com/Mariah-cj/SixthSense"
+Repository = "https://github.com/Mariah-cj/SixthSense"
+Issues = "https://github.com/Mariah-cj/SixthSense/issues"
+
+[project.scripts]
+sixthsense-mcp = "sixthsense_mcp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

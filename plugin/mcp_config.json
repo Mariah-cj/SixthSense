@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "sixthsense": {
+      "command": "sixthsense-mcp",
+      "args": [],
+      "env": {
+        "PYTHONUTF8": "1",
+        "SIXTHSENSE_VISUAL_MODEL": "qwen3-vl:4b-instruct"
+      }
+    }
+  }
+}
