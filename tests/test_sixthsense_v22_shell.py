@@ -110,6 +110,7 @@ def test_ac03_tray_menu_items_and_tooltip() -> None:
     assert "操作记录" in joined
     assert "自检" in joined
     assert "重新同步" in joined
+    assert "退出" in joined
 
     for st in VALID_STATES:
         tip = format_tray_tooltip(st, "Resolve.exe")

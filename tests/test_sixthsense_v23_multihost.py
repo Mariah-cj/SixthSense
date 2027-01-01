@@ -305,3 +305,82 @@ def test_per_step_coord_space_screen_override(tmp_path, monkeypatch: pytest.Monk
     assert res["point"] == [1590, 924]
 
 
+def test_dead_pid_pruning_and_idle_detection() -> None:
+    alive_pids = {1001, 2002}
+    mgr = ControlLeaseManager(
+        default_ttl_s=60.0,
+        host_ttl_s=180.0,
+        pid_alive_fn=lambda pid: pid in alive_pids,
+        dead_pid_grace_s=0.0,
+    )
+    trae = CallerIdentity(client_id="trae-1", host="Trae CN", pid=1001)
+    agy = CallerIdentity(client_id="agy-1", host="Antigravity", pid=2002)
+
+    mgr.heartbeat(trae)
+    mgr.heartbeat(agy)
+    assert mgr.is_idle() is False
+
+    # Dead host holding an active lease gets pruned & lease released immediately
+    ok, _ = mgr.acquire(trae, reason="操作中", wait_timeout_s=0.1)
+    assert ok is True
+    alive_pids.remove(1001)
+
+    snap = mgr.snapshot("agy-1")
+    assert snap["connected_hosts"] == ["Antigravity"]
+    assert snap["active_owner"] is None
+    assert snap["can_takeover"] is True
+    assert mgr.is_idle() is False
+
+    # Once last live host exits, manager reports idle for daemon auto-exit
+    alive_pids.remove(2002)
+    assert mgr.is_idle() is True
+
+
+def test_cleanup_daemon_state_respects_owner_pid(tmp_path) -> None:
+    from sixthsense_mcp.daemon import cleanup_daemon_state, save_daemon_state
+
+    state_file = tmp_path / "daemon.json"
+    save_daemon_state({"pid": 99999, "port": 8766}, state_file=state_file)
+
+    # Exiting older daemon must NOT delete a newer daemon's state file
+    assert cleanup_daemon_state(state_file, owner_pid=12345) is False
+    assert state_file.is_file()
+
+    # Exiting owner daemon deletes cleanly
+    assert cleanup_daemon_state(state_file, owner_pid=99999) is True
+    assert not state_file.exists()
+
+
+def test_overlay_quit_handler_and_shutdown_callback() -> None:
+    from sixthsense_desktop.overlay import ControlOverlay
+
+    ov = ControlOverlay()
+    called: list[str] = []
+
+    class _FakeTray:
+        def set_state(self, st: str, detail: str = "") -> None:
+            pass
+
+        def stop(self) -> None:
+            called.append("tray_stop")
+
+    ov.attach_tray(_FakeTray())  # type: ignore[arg-type]
+    ov.set_quit_handler(lambda: called.append("quit"))
+    ov._handle_tray_quit()
+    assert called == ["quit"]
+
+    ov.shutdown()
+    assert "tray_stop" in called
+
+
+def test_parse_idle_exit_env() -> None:
+    from sixthsense_mcp.server import _parse_idle_exit_s
+
+    assert _parse_idle_exit_s("", 60.0) == 60.0
+    assert _parse_idle_exit_s("0", 60.0) == 0.0
+    assert _parse_idle_exit_s("30", 60.0) == 30.0
+    assert _parse_idle_exit_s("-5", 60.0) == 0.0
+    assert _parse_idle_exit_s("bad", 60.0) == 60.0
+
+
+

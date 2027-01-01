@@ -441,6 +441,17 @@ def build_server(
     return mcp
 
 
+def _parse_idle_exit_s(raw: str | None = None, default: float = 60.0) -> float:
+    text = (raw if raw is not None else os.environ.get("SIXTHSENSE_IDLE_EXIT_S", "")).strip()
+    if not text:
+        return default
+    try:
+        val = float(text)
+    except ValueError:
+        return default
+    return max(0.0, val)
+
+
 def run_server(
     *,
     transport: str = "stdio",
@@ -455,8 +466,70 @@ def run_server(
             raise ValueError("MCP HTTP requires loopback 127.0.0.1")
 
         async def _serve_http() -> None:
+            from pathlib import Path
+            import uvicorn
+
+            from sixthsense_desktop.overlay import OVERLAY
+            from .daemon import (
+                DAEMON_STATE_FILE,
+                DEFAULT_IDLE_EXIT_S,
+                _pid_alive,
+                cleanup_daemon_state,
+            )
+
+            idle_exit_s = _parse_idle_exit_s(default=DEFAULT_IDLE_EXIT_S) if daemon else 0.0
+            if daemon:
+                LEASE_MANAGER.set_pid_alive_checker(_pid_alive)
+
             mcp = build_server(host=host, port=port, http=True)
-            await mcp.run_streamable_http_async()
+            config = uvicorn.Config(
+                mcp.streamable_http_app(),
+                host=mcp.settings.host,
+                port=mcp.settings.port,
+                log_level=mcp.settings.log_level.lower(),
+            )
+            server = uvicorn.Server(config)
+
+            def _request_exit() -> None:
+                server.should_exit = True
+
+            if daemon:
+                OVERLAY.set_quit_handler(_request_exit)
+
+            async def _idle_watchdog() -> None:
+                import time
+
+                idle_since: float | None = None
+                poll_s = min(5.0, max(0.5, idle_exit_s / 4.0))
+                while not server.should_exit:
+                    await asyncio.sleep(poll_s)
+                    if LEASE_MANAGER.is_idle():
+                        now = time.monotonic()
+                        if idle_since is None:
+                            idle_since = now
+                        elif (now - idle_since) >= idle_exit_s:
+                            server.should_exit = True
+                            break
+                    else:
+                        idle_since = None
+
+            watchdog_task = asyncio.create_task(_idle_watchdog()) if (daemon and idle_exit_s > 0) else None
+            state_path_raw = (os.environ.get("SIXTHSENSE_DAEMON_STATE_FILE") or "").strip()
+            state_path = Path(state_path_raw) if state_path_raw else DAEMON_STATE_FILE
+            try:
+                await server.serve()
+            finally:
+                if watchdog_task is not None:
+                    watchdog_task.cancel()
+                    try:
+                        await watchdog_task
+                    except (asyncio.CancelledError, Exception):
+                        pass
+                if daemon:
+                    OVERLAY.set_quit_handler(None)
+                    OVERLAY.shutdown()
+                    LEASE_MANAGER.set_pid_alive_checker(None)
+                    cleanup_daemon_state(state_path, owner_pid=os.getpid())
 
         asyncio.run(_serve_http())
     elif standalone or os.environ.get("SIXTHSENSE_STANDALONE") == "1":

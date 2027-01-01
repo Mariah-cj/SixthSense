@@ -29,6 +29,7 @@ DAEMON_STATE_FILE = Path.home() / ".sixthsense" / "daemon.json"
 LEGACY_DOUBAO_BRIDGE = Path.home() / ".sixthsense" / "doubao_bridge.json"
 DEFAULT_DAEMON_PORT = 8766
 DEFAULT_HEARTBEAT_INTERVAL_S = 60.0
+DEFAULT_IDLE_EXIT_S = 60.0
 PROTOCOL_VERSION = "2025-03-26"
 STARTUP_MUTEX_NAME = "Local\\SixthSenseCoreDaemonV23Startup"
 
@@ -136,6 +137,27 @@ def save_daemon_state(data: dict[str, Any], state_file: Path = DAEMON_STATE_FILE
             LEGACY_DOUBAO_BRIDGE.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
         except Exception:
             pass
+
+
+def cleanup_daemon_state(state_file: Path = DAEMON_STATE_FILE, *, owner_pid: int | None = None) -> bool:
+    """Remove daemon state file(s) only when still owned by ``owner_pid``."""
+    removed = False
+    targets = [state_file]
+    if state_file == DAEMON_STATE_FILE:
+        targets.append(LEGACY_DOUBAO_BRIDGE)
+    for path in targets:
+        if not path.is_file():
+            continue
+        if owner_pid is not None:
+            data = load_daemon_state(path)
+            if not data or int(data.get("pid") or 0) != int(owner_pid):
+                continue
+        try:
+            path.unlink(missing_ok=True)
+            removed = True
+        except Exception:
+            pass
+    return removed
 
 
 def probe_daemon_health(

@@ -7,10 +7,11 @@ import os
 import threading
 import time
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Callable
 
 DEFAULT_LEASE_TTL_S = 90.0
 DEFAULT_HOST_TTL_S = 180.0
+DEFAULT_DEAD_PID_GRACE_S = 5.0
 
 
 @dataclass(frozen=True)
@@ -41,21 +42,68 @@ def reset_current_caller(token: contextvars.Token[CallerIdentity]) -> None:
 class ControlLeaseManager:
     """Tracks connected Agent hosts and arbitrates exclusive foreground desktop takeover."""
 
-    def __init__(self, *, default_ttl_s: float = DEFAULT_LEASE_TTL_S, host_ttl_s: float = DEFAULT_HOST_TTL_S) -> None:
+    def __init__(
+        self,
+        *,
+        default_ttl_s: float = DEFAULT_LEASE_TTL_S,
+        host_ttl_s: float = DEFAULT_HOST_TTL_S,
+        pid_alive_fn: Callable[[int], bool] | None = None,
+        dead_pid_grace_s: float = DEFAULT_DEAD_PID_GRACE_S,
+    ) -> None:
         self._lock = threading.RLock()
         self._cond = threading.Condition(self._lock)
         self._default_ttl_s = max(5.0, float(default_ttl_s))
         self._host_ttl_s = max(15.0, float(host_ttl_s))
+        self._pid_alive_fn = pid_alive_fn
+        self._dead_pid_grace_s = max(0.0, float(dead_pid_grace_s))
         self._owner: dict[str, Any] | None = None
         self._hosts: dict[str, dict[str, Any]] = {}
+
+    def set_pid_alive_checker(
+        self,
+        fn: Callable[[int], bool] | None,
+        *,
+        grace_s: float = DEFAULT_DEAD_PID_GRACE_S,
+    ) -> None:
+        with self._lock:
+            self._pid_alive_fn = fn
+            self._dead_pid_grace_s = max(0.0, float(grace_s))
 
     def _prune_locked(self, now: float) -> None:
         if self._owner is not None and now >= float(self._owner["expires_at"]):
             self._owner = None
             self._cond.notify_all()
-        expired = [cid for cid, meta in self._hosts.items() if now - float(meta["last_seen"]) > self._host_ttl_s]
+        expired: list[str] = []
+        self_pid = os.getpid()
+        for cid, meta in self._hosts.items():
+            age = now - float(meta["last_seen"])
+            if age > self._host_ttl_s:
+                expired.append(cid)
+                continue
+            pid = int(meta.get("pid") or 0)
+            if (
+                self._pid_alive_fn is not None
+                and pid > 0
+                and pid != self_pid
+                and age >= self._dead_pid_grace_s
+            ):
+                try:
+                    alive = bool(self._pid_alive_fn(pid))
+                except Exception:
+                    alive = True
+                if not alive:
+                    expired.append(cid)
         for cid in expired:
             self._hosts.pop(cid, None)
+            if self._owner is not None and self._owner["client_id"] == cid:
+                self._owner = None
+                self._cond.notify_all()
+
+    def is_idle(self) -> bool:
+        now = time.monotonic()
+        with self._lock:
+            self._prune_locked(now)
+            return len(self._hosts) == 0 and self._owner is None
 
     def heartbeat(self, caller: CallerIdentity) -> None:
         if not caller.client_id:

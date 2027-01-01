@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-SIXTHSENSE_VERSION = "2.5.1"
+SIXTHSENSE_VERSION = "2.5.2"
 
 
 class ActionStep(BaseModel):

@@ -2,6 +2,14 @@
 
 All notable changes to **SixthSense** are documented here.
 
+## [2.5.2] - 2027-01-01 (Daemon Auto-Exit & Tray Quit)
+### Added
+- **Zero-Host Idle Auto-Exit (`server.py`, `daemon.py`)**: Shared Core Daemon now shuts itself down cleanly (removes tray icon, closes overlay, deletes `daemon.json` only if owned by its PID) after all connected AI hosts disconnect and remain idle for `SIXTHSENSE_IDLE_EXIT_S` seconds (default `60s`; set `0` to keep resident).
+- **Tray Menu 「退出 SixthSense」 (`tray.py`, `overlay.py`)**: Added explicit Quit item (`CMD_QUIT`) to the Win32 system tray context menu to gracefully stop the shared daemon on demand.
+
+### Fixed
+- **Dead Host PID Pruning (`lease.py`, `server.py`)**: Enabled OS PID-liveness checks inside the daemon's `ControlLeaseManager` (with a 5s grace period) so force-killed AI hosts drop from `connected_hosts` and release any held control lease promptly instead of waiting for the 180s TTL.
+
 ## [2.5.1] - 2026-12-27 (Multi-Host Coordinate Isolation Fix)
 ### Fixed
 - **Per-Client & Per-Window Capture Metadata Isolation (`action_runner.py`)**: Replaced the single shared `DesktopRuntime.last_meta` slot with `(client_id, hwnd)` and `client_id`-scoped maps (pruned automatically on `/disconnect`). Prevents concurrent multi-host `inspect` calls from overwriting another host's `coord_space="auto"` coordinate mapping during cross-host relays, and prevents a cropped `window_only` capture from being misapplied to a different uninspected window.

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sixthsense-mcp"
-version = "2.5.1"
+version = "2.5.2"
 description = "Shared single-daemon Windows MCP desktop operator (UIA + WinRT OCR + Local/Cloud VLM), AV media & Whisper studio, cross-host lesson store, and Win11 security baseline auditor."
 readme = "README.md"
 license = { text = "MIT" }

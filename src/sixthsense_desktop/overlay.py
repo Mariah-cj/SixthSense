@@ -10,7 +10,7 @@ import time
 import tkinter as tk
 from collections import deque
 from ctypes import wintypes
-from typing import Any
+from typing import Any, Callable
 
 from .action_log import ACTION_LOG
 from .tray import SystemTray
@@ -129,6 +129,7 @@ class ControlOverlay:
         self._ui_thread: threading.Thread | None = None
         self._esc_thread: threading.Thread | None = None
         self._tray: SystemTray | None = None
+        self._on_quit: Callable[[], None] | None = None
 
         self._state = "idle"
         self._session_label = ""
@@ -145,6 +146,36 @@ class ControlOverlay:
         self._tray = tray
         if tray is not None:
             tray.set_state(self._state, self._session_label)
+
+    def set_quit_handler(self, handler: Callable[[], None] | None) -> None:
+        self._on_quit = handler
+
+    def _handle_tray_quit(self) -> None:
+        cb = self._on_quit
+        if cb is not None:
+            try:
+                cb()
+            except Exception:
+                pass
+        else:
+            self.shutdown()
+
+    def shutdown(self) -> None:
+        """Stop timers, hide overlay windows, and remove the Win32 tray icon cleanly."""
+        self._cancel_timers()
+        self._session_event.clear()
+        self._visible = False
+        self._state = "idle"
+        try:
+            self._cmd_q.put_nowait(("hide", None))
+        except Exception:
+            pass
+        tray = self._tray
+        if tray is not None:
+            try:
+                tray.stop()
+            except Exception:
+                pass
 
     def _sync_tray(self, state: str, detail: str = "") -> None:
         tray = self._tray
@@ -179,6 +210,7 @@ class ControlOverlay:
                 on_show_log=self.show_log_window,
                 on_test_overlay=lambda: self.test_overlay(duration_ms=1500),
                 on_restart_shell=self.restart_ui,
+                on_quit=self._handle_tray_quit,
             )
             self._tray = tray
             tray.ensure_started(timeout_s=1.0)
@@ -196,7 +228,7 @@ class ControlOverlay:
         tray_info = self._tray.state_info() if self._tray is not None else {"tray_alive": False}
         lease_info = LEASE_MANAGER.snapshot()
         return {
-            "version": "2.5.1",
+            "version": "2.5.2",
             "state": self._state,
             "in_control": self._session_event.is_set(),
             "aborted_by_esc": self._abort_event.is_set(),

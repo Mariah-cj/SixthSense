@@ -14,6 +14,7 @@ TRAY_MENU_ITEMS: tuple[str, ...] = (
     "查看最近操作记录",
     "自检提示效果",
     "重新同步状态提示",
+    "退出 SixthSense",
 )
 
 STATE_COLORS_RGB: dict[str, tuple[int, int, int]] = {
@@ -74,6 +75,7 @@ if sys.platform == "win32":
     CMD_SHOW_LOG = 1002
     CMD_TEST_OVERLAY = 1003
     CMD_RESTART_SHELL = 1004
+    CMD_QUIT = 1005
 
     BI_RGB = 0
     DIB_RGB_COLORS = 0
@@ -278,11 +280,13 @@ class SystemTray:
         on_show_log: Callable[[], None] | None = None,
         on_test_overlay: Callable[[], None] | None = None,
         on_restart_shell: Callable[[], None] | None = None,
+        on_quit: Callable[[], None] | None = None,
     ) -> None:
         self._on_abort = on_abort or (lambda: None)
         self._on_show_log = on_show_log or (lambda: None)
         self._on_test_overlay = on_test_overlay or (lambda: None)
         self._on_restart_shell = on_restart_shell or (lambda: None)
+        self._on_quit = on_quit or (lambda: None)
 
         self._lock = threading.Lock()
         self._started = False
@@ -365,6 +369,8 @@ class SystemTray:
             _user32.AppendMenuW(menu, MF_SEPARATOR, 0, None)
             _user32.AppendMenuW(menu, MF_STRING, CMD_TEST_OVERLAY, TRAY_MENU_ITEMS[2])
             _user32.AppendMenuW(menu, MF_STRING, CMD_RESTART_SHELL, TRAY_MENU_ITEMS[3])
+            _user32.AppendMenuW(menu, MF_SEPARATOR, 0, None)
+            _user32.AppendMenuW(menu, MF_STRING, CMD_QUIT, TRAY_MENU_ITEMS[4])
             pt = wintypes.POINT()
             _user32.GetCursorPos(ctypes.byref(pt))
             _user32.SetForegroundWindow(self._hwnd)
@@ -384,6 +390,8 @@ class SystemTray:
             target = self._on_test_overlay
         elif cmd_id == CMD_RESTART_SHELL:
             target = self._on_restart_shell
+        elif cmd_id == CMD_QUIT:
+            target = self._on_quit
         if target is not None:
             threading.Thread(target=target, name=f"sixthsense-tray-cmd-{cmd_id}", daemon=True).start()
 
